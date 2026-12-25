@@ -1,0 +1,37 @@
+# 数据清洗、9-gram 去污染与分层切分配置（构建 SFT-10K + 强单测分层 RL-4K [4K/500]）
+data:
+  sources:
+    sft_pool:
+      - name: "KodCode/KodCode-V1-SFT-R1"
+        shards:
+          - "data/train-00000-of-00011.parquet"
+          - "data/train-00001-of-00011.parquet"
+    rl_pool:
+      - name: "KodCode/KodCode-Light-RL-10K"
+        shards:
+          - "data/train-00000-of-00001.parquet"
+
+  decontamination:
+    benchmarks:
+      - "livecodebench"
+      - "humaneval_plus"
+      - "mbpp_plus"
+      - "bigcodebench"
+    ngram_size: 9
+    semantic_threshold: 0.7
+
+  filtering:
+    min_unit_tests: 2
+    rl_min_unit_tests: 5
+    require_think_closed: true
+    min_cot_chars: 60
+    max_cot_chars: 24000
+    verify_all_in_sandbox: false
+    sandbox_audit_samples_per_split: 300
+    sandbox_max_workers: 12
+
+  splits:
+    sft_target_size: 10000
+    rl_train_size: 4000
+    rl_val_size: 500
+    seed: 42

@@ -1,0 +1,22 @@
+# 阶段一：SFT CoT 冷启动配置（参考 KodCode ACL 2025 10K 轻量档位）
+stage: "sft"
+
+sft:
+  backend: "native"
+  trainer_module: "verl.trainer.fsdp_sft_trainer"
+  train_file: "${CODE_RL_STORAGE_ROOT:-./artifacts}/data/processed/sft_10k.parquet"
+  val_file: "${CODE_RL_STORAGE_ROOT:-./artifacts}/data/processed/sft_val_500.parquet"
+  max_seq_length: 8192
+  global_batch_size: 32
+  learning_rate: 1.0e-5
+  lr_scheduler: "cosine"
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  num_epochs: 2
+  lora:
+    enabled: true
+    rank: 32
+    alpha: 64
+    dropout: 0.05
+    target_modules: "all-linear"
+  save_every_steps: 100

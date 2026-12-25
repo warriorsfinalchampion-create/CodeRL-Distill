@@ -1,0 +1,30 @@
+# HPC GPU 端运行环境依赖（Python 3.10+ / CUDA 12.x 环境）
+# 建议先安装与节点 CUDA 匹配的 PyTorch，再安装本清单，最后按需安装 verl 与 SDPO。
+
+# 基础工具与核心包
+pyyaml>=6.0
+numpy>=1.24
+requests>=2.31
+tqdm>=4.66
+pytest>=8.0
+
+# 数据加载与 Parquet 导出
+datasets>=2.20.0
+pyarrow>=15.0.0
+huggingface_hub>=0.24.0
+
+# 模型微调与推理加速（版本需与节点 PyTorch/CUDA 匹配）
+# torch>=2.4.0
+transformers>=4.51.0
+accelerate>=1.0.0
+peft>=0.13.0
+vllm>=0.7.0
+
+# 在线强化学习 / 自蒸馏框架（建议在 setup_hpc_env.sh 中按推荐方式安装）
+# verl (https://github.com/verl-project/verl)
+# sdpo (https://github.com/lasgroup/SDPO)
+
+# 代码评测基准（三维防污染评测）
+evalplus>=0.3.1
+bigcodebench>=0.2.0
+# livecodebench 可从官方仓库安装: git+https://github.com/LiveCodeBench/LiveCodeBench.git

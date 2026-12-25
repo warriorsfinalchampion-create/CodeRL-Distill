@@ -1,0 +1,37 @@
+# 阶段二分支 A：GRPO / GRPO+ 配置（对齐 DeepCoder GRPO+ 与 DAPO arXiv:2503.14476）
+stage: "rl_grpo"
+algo: "grpo"
+
+rl:
+  backend: "native"
+  macro_steps_per_rollout: 4
+  trainer_module: "verl.trainer.main_ppo"
+  adv_estimator: "grpo"
+  train_file: "${CODE_RL_STORAGE_ROOT:-./artifacts}/data/processed/rl_train_4k.parquet"
+  val_file: "${CODE_RL_STORAGE_ROOT:-./artifacts}/data/processed/rl_val_500.parquet"
+  prompt_batch_size: 32
+  mini_batch_size: 16
+  rollout_n: 8
+  val_rollout_n: 8
+  max_prompt_length: 2048
+  max_response_length: 8192
+  temperature: 1.0
+  val_temperature: 0.6
+  val_top_p: 0.95
+  kl_loss_coef: 0.0
+  entropy_coeff: 0.0
+  clip_ratio_low: 0.2
+  clip_ratio_high: 0.28
+  overlong_mask: true
+  reward_mode: "binary"
+  format_penalty: 0.0
+  lr: 1.0e-6
+  warmup_steps: 10
+  total_steps: 125
+  save_freq: 25
+  test_freq: 25
+  lora:
+    enabled: true
+    rank: 32
+    alpha: 16
+    target_modules: "all-linear"

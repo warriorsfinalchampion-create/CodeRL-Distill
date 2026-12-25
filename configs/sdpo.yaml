@@ -1,0 +1,37 @@
+# 阶段二分支 C：SDPO 配置（严格对齐 arXiv:2601.20802 Appendix E & lasgroup/SDPO）
+stage: "rl_sdpo"
+algo: "sdpo"
+
+rl:
+  backend: "native"
+  macro_steps_per_rollout: 4
+  blind_feedback: false
+  trainer_module: "sdpo.trainer.main_sdpo"
+  train_file: "${CODE_RL_STORAGE_ROOT:-./artifacts}/data/processed/rl_train_4k.parquet"
+  val_file: "${CODE_RL_STORAGE_ROOT:-./artifacts}/data/processed/rl_val_500.parquet"
+  prompt_batch_size: 32
+  mini_batch_size: 8
+  rollout_n: 8
+  val_rollout_n: 16
+  max_prompt_length: 2048
+  max_response_length: 8192
+  temperature: 1.0
+  val_temperature: 0.6
+  val_top_p: 0.95
+  lr: 1.0e-6
+  warmup_steps: 10
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  weight_decay: 0.01
+  grad_clip: 1.0
+  is_clip: 2.0
+  kl_coef: 0.0
+  feedback_max_chars: 2000
+  total_steps: 125
+  save_freq: 25
+  test_freq: 25
+  lora:
+    enabled: true
+    rank: 32
+    alpha: 16
+    target_modules: "all-linear"

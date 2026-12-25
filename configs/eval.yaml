@@ -1,0 +1,27 @@
+# 阶段三：三维防污染评测配置（LiveCodeBench + EvalPlus + BigCodeBench）
+stage: "eval"
+
+eval:
+  mode: "native"
+  benchmarks_dir: "${CODE_RL_STORAGE_ROOT:-./artifacts}/data/benchmarks"
+  benchmarks:
+    - "livecodebench"
+    - "evalplus"
+    - "bigcodebench"
+  livecodebench_release: "release_v5"
+  evalplus_datasets:
+    - "humaneval"
+    - "mbpp"
+  bigcodebench_split: "instruct"
+  bigcodebench_subset: "hard"
+  decoding:
+    temperature: 0.6
+    top_p: 0.95
+    n_samples: 8
+    max_new_tokens: 16384
+    enable_thinking_budget_continuation: true
+    answer_continuation_tokens: 2048
+  ks:
+    - 1
+    - 8
+  backend: "vllm"

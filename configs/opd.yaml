@@ -1,0 +1,34 @@
+# 阶段二分支 B：OPD（On-Policy Distillation）配置（对齐 Thinking Machines OPD & verl distillation）
+stage: "rl_opd"
+algo: "opd"
+
+rl:
+  backend: "native"
+  macro_steps_per_rollout: 4
+  trainer_module: "verl.trainer.main_distillation"
+  train_file: "${CODE_RL_STORAGE_ROOT:-./artifacts}/data/processed/rl_train_4k.parquet"
+  val_file: "${CODE_RL_STORAGE_ROOT:-./artifacts}/data/processed/rl_val_500.parquet"
+  teacher_model: "Qwen/Qwen3-14B"
+  loss_mode: "reverse_kl"
+  kl_estimator: "k1"
+  kl_penalty_coef: 1.0
+  effective_vocab_size: 151669
+  prompt_batch_size: 32
+  mini_batch_size: 16
+  rollout_n: 4
+  val_rollout_n: 8
+  max_prompt_length: 2048
+  max_response_length: 8192
+  temperature: 1.0
+  val_temperature: 0.6
+  val_top_p: 0.95
+  lr: 4.0e-6
+  warmup_steps: 10
+  total_steps: 125
+  save_freq: 25
+  test_freq: 25
+  lora:
+    enabled: true
+    rank: 32
+    alpha: 16
+    target_modules: "all-linear"

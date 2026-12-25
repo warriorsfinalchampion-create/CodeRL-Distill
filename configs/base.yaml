@@ -1,0 +1,33 @@
+# 基础全局配置（所有阶段共享，环境变量支持 ${VAR:-default} 展开）
+project:
+  name: "code-rl"
+  version: "0.1.0"
+  description: "Code RL post-training pipeline (SFT -> GRPO / OPD / SDPO)"
+
+seed: 42
+
+models:
+  student: "Qwen/Qwen3-4B-Instruct-2507"
+  teacher: "Qwen/Qwen3-14B"
+  tokenizer_effective_vocab_size: 151669
+  student_vocab_size: 151936
+  teacher_vocab_size: 152064
+  think_start_token_id: 151667
+  think_end_token_id: 151668
+
+paths:
+  # 在 HPC 节点上可通过 export CODE_RL_STORAGE_ROOT=/your/ssd/path 重定向到高速盘
+  storage_root: "${CODE_RL_STORAGE_ROOT:-./artifacts}"
+  data_dir: "${CODE_RL_STORAGE_ROOT:-./artifacts}/data"
+  outputs_dir: "${CODE_RL_STORAGE_ROOT:-./artifacts}/outputs"
+  checkpoints_dir: "${CODE_RL_STORAGE_ROOT:-./artifacts}/checkpoints"
+  hf_cache_dir: "${CODE_RL_STORAGE_ROOT:-./artifacts}/hf_cache"
+
+sandbox:
+  # 默认无特权加固进程隔离，可切换为 sandbox_fusion
+  backend: "local_subprocess"
+  timeout_seconds: 5.0
+  memory_limit_mb: 1024
+  max_workers: 8
+  enable_ast_guard: true
+  sandbox_fusion_endpoint: "http://127.0.0.1:8080"

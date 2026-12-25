@@ -1,0 +1,271 @@
+{
+  "verified_at": "2026-12-24T16:52:00+08:00",
+  "student_base": "Qwen/Qwen3-4B-Instruct-2507",
+  "opd_teacher": "Qwen/Qwen3-14B",
+  "total_eval_tasks": 884,
+  "samples_per_task": 8,
+  "total_eval_samples_per_model": 7072,
+  "eval_protocol_primary": "16K natural thinking (max_new_tokens=16384, max_model_len=22528) + Thinking-Budget 2048 fallback continuation + AST unfenced extraction (EMPTY_CODE=0 for all 4 thinking models)",
+  "eval_protocol_8k_legacy": "Thinking-Budget 8192+2048 code continuation + AST unfenced extraction",
+  "eval_protocol_raw_8k": "Native single-pass 8192 cutoff (measures raw think-closure & stopping efficiency without external continuation)",
+  "evaluations_16k_primary": {
+    "base_non_thinking": {
+      "exp_id": "EXP-20261224-002",
+      "duration_seconds": 1408.71,
+      "overall_pass1": 0.6554,
+      "overall_pass8": 0.7285,
+      "humaneval_plus": {"pass1": 0.8293, "pass8": 0.872},
+      "mbpp_plus": {"pass1": 0.7368, "pass8": 0.8016},
+      "livecodebench_v5": {
+        "pass1": 0.7486,
+        "pass8": 0.9121,
+        "easy": {"pass1": 0.9294, "pass8": 0.9839},
+        "medium": {"pass1": 0.6648, "pass8": 0.8791},
+        "hard": {"pass1": 0.625, "pass8": 0.8621}
+      },
+      "bigcodebench_v014": {"pass1": 0.1789, "pass8": 0.2},
+      "empty_code": 2,
+      "truncation_rate": 0.0003,
+      "error_breakdown": {"NONE": 4635, "ASSERTION": 1427, "TIMEOUT": 63, "RUNTIME": 940, "EMPTY_CODE": 2, "SYNTAX": 5}
+    },
+    "sft": {
+      "exp_id": "EXP-20261224-004",
+      "duration_seconds": 20965.605,
+      "overall_pass1": 0.6311,
+      "overall_pass8": 0.7681,
+      "humaneval_plus": {"pass1": 0.8072, "pass8": 0.9451, "avg_think_chars": 12466.6, "think_closed_rate": 0.9832, "stage1_truncation_rate": 0.1486, "budget_continued_rate": 0.3476},
+      "mbpp_plus": {"pass1": 0.7454, "pass8": 0.8545, "avg_think_chars": 11166.9, "think_closed_rate": 0.9788, "stage1_truncation_rate": 0.1359, "budget_continued_rate": 0.3211},
+      "livecodebench_v5": {
+        "pass1": 0.6305,
+        "pass8": 0.9066,
+        "avg_think_chars": 36932.3,
+        "think_closed_rate": 0.9931,
+        "stage1_truncation_rate": 0.5536,
+        "budget_continued_rate": 0.7184,
+        "easy": {"pass1": 0.877, "pass8": 1.0},
+        "medium": {"pass1": 0.5549, "pass8": 0.8901},
+        "hard": {"pass1": 0.3405, "pass8": 0.7586}
+      },
+      "bigcodebench_v014": {"pass1": 0.1812, "pass8": 0.225, "avg_think_chars": 23347.9, "think_closed_rate": 0.9977, "stage1_truncation_rate": 0.3398, "budget_continued_rate": 0.8508},
+      "empty_code": 0,
+      "truncation_rate": 0.0191,
+      "error_breakdown": {"NONE": 4463, "ASSERTION": 1520, "RUNTIME": 943, "TIMEOUT": 58, "SECURITY_BLOCKED": 5, "SYNTAX": 83}
+    },
+    "grpo": {
+      "exp_id": "EXP-20261224-003",
+      "duration_seconds": 38943.234,
+      "overall_pass1": 0.6311,
+      "overall_pass8": 0.7726,
+      "humaneval_plus": {"pass1": 0.8072, "pass8": 0.9329, "avg_think_chars": 12624.3, "think_closed_rate": 0.987, "stage1_truncation_rate": 0.1509, "budget_continued_rate": 0.3407},
+      "mbpp_plus": {"pass1": 0.752, "pass8": 0.8704, "avg_think_chars": 10940.5, "think_closed_rate": 0.9815, "stage1_truncation_rate": 0.1323, "budget_continued_rate": 0.3079},
+      "livecodebench_v5": {
+        "pass1": 0.6216,
+        "pass8": 0.8901,
+        "avg_think_chars": 36649.5,
+        "think_closed_rate": 0.9959,
+        "stage1_truncation_rate": 0.5343,
+        "budget_continued_rate": 0.6724,
+        "easy": {"pass1": 0.8609, "pass8": 0.9839},
+        "medium": {"pass1": 0.5549, "pass8": 0.8571},
+        "hard": {"pass1": 0.319, "pass8": 0.7931}
+      },
+      "bigcodebench_v014": {"pass1": 0.1758, "pass8": 0.2437, "avg_think_chars": 22720.4, "think_closed_rate": 0.9945, "stage1_truncation_rate": 0.3367, "budget_continued_rate": 0.8414},
+      "empty_code": 0,
+      "truncation_rate": 0.0168,
+      "error_breakdown": {"NONE": 4463, "ASSERTION": 1523, "RUNTIME": 947, "TIMEOUT": 54, "SYNTAX": 78, "SECURITY_BLOCKED": 7}
+    },
+    "opd": {
+      "exp_id": "EXP-20261224-001",
+      "duration_seconds": 23555.504,
+      "overall_pass1": 0.6318,
+      "overall_pass8": 0.7636,
+      "humaneval_plus": {"pass1": 0.8087, "pass8": 0.9268, "avg_think_chars": 15082.8, "think_closed_rate": 1.0, "stage1_truncation_rate": 0.1845, "budget_continued_rate": 0.1936},
+      "mbpp_plus": {"pass1": 0.7523, "pass8": 0.8571, "avg_think_chars": 13371.3, "think_closed_rate": 0.9997, "stage1_truncation_rate": 0.162, "budget_continued_rate": 0.1647},
+      "livecodebench_v5": {
+        "pass1": 0.6236,
+        "pass8": 0.8901,
+        "avg_think_chars": 40874.4,
+        "think_closed_rate": 0.9966,
+        "stage1_truncation_rate": 0.6277,
+        "budget_continued_rate": 0.6271,
+        "easy": {"pass1": 0.8528, "pass8": 0.9839},
+        "medium": {"pass1": 0.5508, "pass8": 0.8571},
+        "hard": {"pass1": 0.3621, "pass8": 0.7931}
+      },
+      "bigcodebench_v014": {"pass1": 0.175, "pass8": 0.2313, "avg_think_chars": 31652.7, "think_closed_rate": 1.0, "stage1_truncation_rate": 0.4008, "budget_continued_rate": 0.4289},
+      "empty_code": 0,
+      "truncation_rate": 0.0228,
+      "error_breakdown": {"NONE": 4468, "ASSERTION": 1510, "RUNTIME": 971, "TIMEOUT": 57, "SYNTAX": 62, "SECURITY_BLOCKED": 4}
+    },
+    "sdpo": {
+      "exp_id": "EXP-20261224-005+006",
+      "duration_seconds": {"part1_1gpu": 14367.65, "part2_2gpu": 13898.898},
+      "overall_pass1": 0.6266,
+      "overall_pass8": 0.7817,
+      "stage1_truncation_rate": 0.2701,
+      "budget_continued_rate": 0.4607,
+      "humaneval_plus": {"pass1": 0.8056, "pass8": 0.939, "avg_think_chars": 12937.1, "think_closed_rate": 0.9878, "stage1_truncation_rate": 0.157, "budget_continued_rate": 0.3041},
+      "mbpp_plus": {"pass1": 0.7397, "pass8": 0.8677, "avg_think_chars": 11680.1, "think_closed_rate": 0.9686, "stage1_truncation_rate": 0.1452, "budget_continued_rate": 0.2791},
+      "livecodebench_v5": {
+        "pass1": 0.6394,
+        "pass8": 0.9231,
+        "avg_think_chars": 36378.3,
+        "think_closed_rate": 0.9952,
+        "stage1_truncation_rate": 0.5446,
+        "budget_continued_rate": 0.6607,
+        "easy": {"pass1": 0.8448, "pass8": 1.0},
+        "medium": {"pass1": 0.5714, "pass8": 0.9011},
+        "hard": {"pass1": 0.4138, "pass8": 0.8276}
+      },
+      "bigcodebench_v014": {"pass1": 0.1609, "pass8": 0.2562, "avg_think_chars": 24526.0, "think_closed_rate": 0.9922, "stage1_truncation_rate": 0.3688, "budget_continued_rate": 0.8227},
+      "empty_code": 0,
+      "truncation_rate": 0.0208,
+      "error_breakdown": {"NONE": 4431, "ASSERTION": 1536, "RUNTIME": 945, "TIMEOUT": 60, "SYNTAX": 97, "SECURITY_BLOCKED": 3}
+    }
+  },
+  "rl_training_curves": {
+    "grpo": {
+      "steps": 125,
+      "rollout_n": 8,
+      "lr": 1e-06,
+      "first_15_online_pass_rate": 0.2802,
+      "last_15_online_pass_rate": 0.3055,
+      "peak_online_pass_rate": 0.4453,
+      "peak_step": 106,
+      "mean_zero_variance_group_ratio": 0.3355,
+      "last_15_think_closed_ratio": 0.3521,
+      "last_15_avg_response_tokens": 3457.79,
+      "cumulative_generated_tokens": 112148106,
+      "cumulative_flops": 3.588739392e+18,
+      "wall_seconds": 81241.48
+    },
+    "opd": {
+      "steps": 125,
+      "rollout_n": 4,
+      "lr": 4e-06,
+      "first_15_online_pass_rate": 0.2969,
+      "last_15_online_pass_rate": 0.4489,
+      "peak_online_pass_rate": 0.6328,
+      "peak_step": 116,
+      "mean_zero_variance_group_ratio": 0.4938,
+      "last_15_think_closed_ratio": 0.6339,
+      "last_15_avg_response_tokens": 2906.17,
+      "cumulative_generated_tokens": 50531850,
+      "cumulative_flops": 3.031911e+18,
+      "wall_seconds": 61237.78
+    },
+    "sdpo": {
+      "steps": 125,
+      "rollout_n": 8,
+      "lr": 1e-06,
+      "first_15_online_pass_rate": 0.2924,
+      "last_15_online_pass_rate": 0.3,
+      "peak_online_pass_rate": 0.457,
+      "peak_step": 106,
+      "mean_zero_variance_group_ratio": 0.338,
+      "last_15_think_closed_ratio": 0.3294,
+      "last_15_avg_response_tokens": 3609.63,
+      "cumulative_generated_tokens": 114160113,
+      "cumulative_flops": 4.56640452e+18,
+      "wall_seconds": 79384.82
+    }
+  },
+  "evaluations_thinking_budget_primary": {
+    "base_non_thinking": {
+      "exp_id": "EXP-20261220-006",
+      "overall_pass1": 0.6551,
+      "overall_pass8": 0.7308,
+      "humaneval_plus": {"pass1": 0.8293, "pass8": 0.872},
+      "mbpp_plus": {"pass1": 0.7404, "pass8": 0.8095},
+      "livecodebench_v5": {
+        "pass1": 0.7376,
+        "pass8": 0.9121,
+        "easy": {"pass1": 0.9315, "pass8": 1.0},
+        "medium": {"pass1": 0.6442, "pass8": 0.8571},
+        "hard": {"pass1": 0.6164, "pass8": 0.8966}
+      },
+      "bigcodebench_v014": {"pass1": 0.1812, "pass8": 0.1938},
+      "empty_code": 5,
+      "truncation_rate": 0.0008,
+      "error_breakdown": {"NONE": 4633, "ASSERTION": 1416, "RUNTIME": 949, "TIMEOUT": 64, "EMPTY_CODE": 5, "SYNTAX": 5}
+    },
+    "sft": {
+      "exp_id": "EXP-20261223-007",
+      "overall_pass1": 0.6242,
+      "overall_pass8": 0.7647,
+      "humaneval_plus": {"pass1": 0.8011, "pass8": 0.939},
+      "mbpp_plus": {"pass1": 0.7437, "pass8": 0.8466},
+      "livecodebench_v5": {
+        "pass1": 0.6099,
+        "pass8": 0.9011,
+        "easy": {"pass1": 0.8226, "pass8": 0.9839},
+        "medium": {"pass1": 0.5536, "pass8": 0.8901},
+        "hard": {"pass1": 0.3319, "pass8": 0.7586}
+      },
+      "bigcodebench_v014": {"pass1": 0.1766, "pass8": 0.2375},
+      "empty_code": 0,
+      "truncation_rate": 0.0211,
+      "error_breakdown": {"NONE": 4414, "ASSERTION": 1545, "RUNTIME": 959, "SYNTAX": 88, "TIMEOUT": 60, "SECURITY_BLOCKED": 6}
+    },
+    "grpo": {
+      "exp_id": "EXP-20261223-005",
+      "overall_pass1": 0.6205,
+      "overall_pass8": 0.7602,
+      "humaneval_plus": {"pass1": 0.8049, "pass8": 0.9451},
+      "mbpp_plus": {"pass1": 0.7437, "pass8": 0.8439},
+      "livecodebench_v5": {
+        "pass1": 0.5913,
+        "pass8": 0.8791,
+        "easy": {"pass1": 0.8145, "pass8": 0.9516},
+        "medium": {"pass1": 0.5165, "pass8": 0.8571},
+        "hard": {"pass1": 0.3491, "pass8": 0.7931}
+      },
+      "bigcodebench_v014": {"pass1": 0.1734, "pass8": 0.2375},
+      "empty_code": 0,
+      "truncation_rate": 0.0199,
+      "error_breakdown": {"NONE": 4388, "ASSERTION": 1584, "RUNTIME": 958, "SYNTAX": 81, "TIMEOUT": 54, "SECURITY_BLOCKED": 7}
+    },
+    "sdpo": {
+      "exp_id": "EXP-20261223-004",
+      "overall_pass1": 0.6206,
+      "overall_pass8": 0.7704,
+      "humaneval_plus": {"pass1": 0.7988, "pass8": 0.9329},
+      "mbpp_plus": {"pass1": 0.7401, "pass8": 0.8598},
+      "livecodebench_v5": {
+        "pass1": 0.6092,
+        "pass8": 0.8956,
+        "easy": {"pass1": 0.8327, "pass8": 0.9516},
+        "medium": {"pass1": 0.5426, "pass8": 0.8681},
+        "hard": {"pass1": 0.3405, "pass8": 0.8621}
+      },
+      "bigcodebench_v014": {"pass1": 0.1688, "pass8": 0.25},
+      "empty_code": 0,
+      "truncation_rate": 0.0222,
+      "error_breakdown": {"NONE": 4389, "ASSERTION": 1576, "RUNTIME": 949, "SYNTAX": 94, "TIMEOUT": 59, "SECURITY_BLOCKED": 5}
+    },
+    "opd": {
+      "exp_id": "EXP-20261223-006",
+      "overall_pass1": 0.6243,
+      "overall_pass8": 0.7579,
+      "humaneval_plus": {"pass1": 0.8041, "pass8": 0.9329},
+      "mbpp_plus": {"pass1": 0.7503, "pass8": 0.8545},
+      "livecodebench_v5": {
+        "pass1": 0.5962,
+        "pass8": 0.8681,
+        "easy": {"pass1": 0.8407, "pass8": 0.9677},
+        "medium": {"pass1": 0.5261, "pass8": 0.8462},
+        "hard": {"pass1": 0.2931, "pass8": 0.7241}
+      },
+      "bigcodebench_v014": {"pass1": 0.1742, "pass8": 0.225},
+      "empty_code": 0,
+      "truncation_rate": 0.0256,
+      "error_breakdown": {"NONE": 4415, "ASSERTION": 1549, "RUNTIME": 974, "SYNTAX": 68, "TIMEOUT": 61, "SECURITY_BLOCKED": 5}
+    }
+  },
+  "evaluations_raw_8k_closure_diagnostic": {
+    "sft": {"exp_id": "EXP-20261220-007", "overall_pass1": 0.392, "overall_pass8": 0.6493, "empty_code": 3583, "truncation_rate": 0.2643},
+    "grpo": {"exp_id": "EXP-20261223-002", "overall_pass1": 0.4133, "overall_pass8": 0.6833, "empty_code": 3403, "truncation_rate": 0.2511},
+    "sdpo": {"exp_id": "EXP-20261223-003", "overall_pass1": 0.4135, "overall_pass8": 0.6719, "empty_code": 3409, "truncation_rate": 0.2702},
+    "opd": {"exp_id": "EXP-20261223-001", "overall_pass1": 0.5201, "overall_pass8": 0.7025, "empty_code": 2226, "truncation_rate": 0.3056}
+  }
+}

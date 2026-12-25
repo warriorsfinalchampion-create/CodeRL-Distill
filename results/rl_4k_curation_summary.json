@@ -1,0 +1,55 @@
+{
+  "source": "KodCode/KodCode-Light-RL-10K (9-gram decontaminated against 4 benchmarks)",
+  "seed": 42,
+  "native_decontaminated_total": 5761,
+  "dropped_weak_tests_lt_5": 184,
+  "strong_test_pool_ge_5": 5577,
+  "rl_train_4k": {
+    "count": 4000,
+    "steps_at_bs32": 125,
+    "epochs": 1.0,
+    "min_num_tests": 5,
+    "median_num_tests": 8,
+    "difficulty_distribution": {
+      "easy": 2385,
+      "hard": 695,
+      "medium": 920
+    },
+    "domain_distribution": {
+      "Filter": 1332,
+      "Prefill": 848,
+      "Leetcode": 639,
+      "Data_Structure": 174,
+      "Algorithm": 167,
+      "Apps": 184,
+      "Taco": 260,
+      "Code_Contests": 52,
+      "Docs": 57,
+      "Evol": 153,
+      "Package": 89,
+      "Codeforces": 45
+    }
+  },
+  "rl_val_500": {
+    "count": 500,
+    "difficulty_distribution": {
+      "easy": 342,
+      "medium": 90,
+      "hard": 68
+    },
+    "domain_distribution": {
+      "Prefill": 110,
+      "Filter": 176,
+      "Code_Contests": 6,
+      "Taco": 32,
+      "Leetcode": 70,
+      "Apps": 23,
+      "Data_Structure": 21,
+      "Algorithm": 20,
+      "Package": 11,
+      "Docs": 7,
+      "Evol": 19,
+      "Codeforces": 5
+    }
+  }
+}

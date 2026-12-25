@@ -1,0 +1,46 @@
+{
+  "output_dir": "artifacts/data/processed",
+  "parquet_exported": true,
+  "benchmark_prompts_indexed": 3332,
+  "sft_stats": {
+    "total_raw": 48766,
+    "dropped_duplicate": 0,
+    "dropped_contaminated": 24748,
+    "dropped_few_tests": 88,
+    "dropped_cot_invalid": 3931,
+    "dropped_ast_unsafe": 231,
+    "dropped_sandbox_failed": 0,
+    "kept": 19768
+  },
+  "rl_stats": {
+    "total_raw": 10000,
+    "dropped_duplicate": 0,
+    "dropped_contaminated": 4071,
+    "dropped_few_tests": 53,
+    "dropped_cot_invalid": 0,
+    "dropped_ast_unsafe": 109,
+    "dropped_sandbox_failed": 0,
+    "kept": 5767
+  },
+  "sandbox_audit": {
+    "sft": {
+      "audited_count": 300,
+      "initial_passed_count": 285,
+      "replaced_count": 15,
+      "initial_pass_rate": 0.95,
+      "mode": "stratified_sample_audit"
+    },
+    "rl": {
+      "mode": "stratified_sample_audit",
+      "audited_count": 300,
+      "initial_passed_count": 290,
+      "replaced_count": 10,
+      "initial_pass_rate": 0.9667
+    }
+  },
+  "exported_counts": {
+    "sft": 10000,
+    "rl_train": 8000,
+    "rl_val": 2000
+  }
+}

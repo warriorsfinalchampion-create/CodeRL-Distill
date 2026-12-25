@@ -1,0 +1,22 @@
+# 八卡 8 x NVIDIA A800 80GB 弹性配置（保持全局 Batch Size = 32 不变）
+hardware:
+  profile_name: "8xA800_80G"
+  n_gpus: 8
+  gpu_memory_gb: 80
+  fsdp_param_offload: false
+  fsdp_optimizer_offload: false
+  ref_param_offload: false
+  vllm_gpu_memory_utilization: 0.70
+  tensor_parallel_size: 1
+  gradient_checkpointing: true
+  use_remove_padding: true
+  sft_per_device_batch_size: 4
+  sft_grad_accum: 1
+  rl_ppo_micro_batch_size_per_gpu: 4
+  rl_log_prob_micro_batch_size_per_gpu: 8
+  opd_teacher_mode: "resident_gpu"
+  max_response_length_cap: 8192
+  sandbox_max_workers: 32
+
+sandbox:
+  max_workers: 32
